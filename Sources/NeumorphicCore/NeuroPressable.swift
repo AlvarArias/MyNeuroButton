@@ -11,6 +11,7 @@ public struct NeuroPressable<Content: View>: View {
 
     @State private var isPressed = false
     @Environment(\.neumorphicTheme) private var environmentTheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let explicitTheme: NeumorphicTheme?
     let action: @MainActor () -> Void
@@ -35,6 +36,12 @@ public struct NeuroPressable<Content: View>: View {
         explicit ?? environment
     }
 
+    /// Animation for the press state change, or `nil` when the user asked to reduce motion
+    /// (scale and shadows then change instantly).
+    static func pressAnimation(theme: NeumorphicTheme, reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : .easeInOut(duration: theme.animationDuration)
+    }
+
     public var body: some View {
         let theme = Self.resolve(explicit: explicitTheme, environment: environmentTheme)
 
@@ -55,7 +62,7 @@ public struct NeuroPressable<Content: View>: View {
         // Touch-down feedback. tvOS has no press-and-hold gesture API (see above): there
         // focus is the feedback and `action` fires on select.
         .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity, pressing: { pressing in
-            withAnimation(.easeInOut(duration: theme.animationDuration)) {
+            withAnimation(Self.pressAnimation(theme: theme, reduceMotion: reduceMotion)) {
                 isPressed = pressing
             }
         }, perform: {})

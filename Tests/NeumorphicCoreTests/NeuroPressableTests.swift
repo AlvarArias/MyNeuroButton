@@ -55,4 +55,15 @@ final class NeuroPressableTests: XCTestCase {
         XCTAssertEqual(plain.width, wrapped.width)
         XCTAssertEqual(plain.height, wrapped.height)
     }
+
+    func testPressAnimationIsNilWhenReduceMotionIsOn() {
+        XCTAssertNil(NeuroPressable<Text>.pressAnimation(theme: .default, reduceMotion: true))
+    }
+
+    func testPressAnimationUsesTheThemeDurationWhenReduceMotionIsOff() {
+        let theme = NeumorphicTheme(animationDuration: 0.4)
+        XCTAssertEqual(
+            NeuroPressable<Text>.pressAnimation(theme: theme, reduceMotion: false),
+            .easeInOut(duration: 0.4))
+    }
 }
