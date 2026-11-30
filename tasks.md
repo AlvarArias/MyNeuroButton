@@ -38,6 +38,7 @@ Una tarea = una rama `feat/T-xxx-nombre`. Estado: [ ] pendiente, [~] en curso, [
   - Prueba manual del propietario (2026-11-27, app `NeuroPlayground,` con `TextFieldView`, paquete local en `feat/T-012-neuro-textfield`, simulador iPhone 17 Pro y Apple TV): todo OK. Anillo de foco y teclado, error en rojo con mensaje, `isSecure`, `.keyboardType(.emailAddress)` desde fuera, modo oscuro, Dynamic Type grande, derecha a izquierda, "Reducir movimiento", VoiceOver (Accessibility Inspector), recorte dentro de `ScrollView`/`List` y foco con teclado del sistema en tvOS.
 - [ ] T-013 `NeuroStepper` / `NeuroTabBar`
 - [ ] T-014 Accesibilidad transversal
+  - Avance (2026-11-30): hecho `reduceMotion` en toda la librería (T-023, T-038, T-039) y textos localizables (T-029). Pendiente: etiquetas de VoiceOver (T-027), Dynamic Type en el segmented (T-031) y VoiceOver en dispositivo (T-032).
 - [ ] T-015 Prueba en ScrollView/List (recorte de sombras)
   - Avance: `NeumorphicInset` ya probado dentro de `ScrollView` y `List` sin recorte (ver T-003), y `NeuroCard`/`NeuroBadge`/`NeuroDivider` en `ScrollView` (ver T-008). Falta probar las sombras externas de `NeumorphicSurface` (`NeuroToggle`, `MyNeuroButton`) y `NeuroSlider` dentro de `List` y de `ScrollView`.
 - [ ] T-016 README con galería + release
