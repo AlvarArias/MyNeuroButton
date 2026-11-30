@@ -60,5 +60,11 @@ Por qué 17 y no menos: da acceso a `@Observable`, `sensoryFeedback`, `onChange`
 visionOS: no se añade por ahora; no hay CI ni necesidad. Reabrir si una app lo pide.
 Subir el mínimo en el futuro sí requiere nuevo ADR y versión major.
 
+### ADR-007 — Textos de componentes como `LocalizedStringKey` (aceptada, T-029)
+Contexto: `NeuroBadge`, `NeuroSegment` y `titles:` recibían `String` y no se podían localizar por clave; `NeuroTextField` ya usaba `LocalizedStringKey`.
+Decisión: todo texto visible que el componente recibe del llamador es `LocalizedStringKey` (propiedad pública e init). Los literales se tratan como claves; un `String` en variable ya no compila y se envuelve con `LocalizedStringKey(str)`.
+Por qué no un init genérico `StringProtocol` ahora: se solaparía con los literales y se decide aparte (ver tasks.md).
+Compatibilidad: `NeuroBadge` y `NeuroSegmentedControl` no estaban en `v1.0.0`, así que no hay consumidores publicados que rompan.
+
 ## Versionado
 SemVer. Añadir API = minor. Subir mínimo de plataforma o quitar `MyNeuroButton` = major.

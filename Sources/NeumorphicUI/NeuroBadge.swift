@@ -13,8 +13,8 @@ public struct NeuroBadge: View {
 
     // MARK: - Public Properties
 
-    /// Badge text
-    public let text: String
+    /// Badge text, looked up as a localization key
+    public let text: LocalizedStringKey
 
     /// Optional SF Symbol shown before the text
     public let systemImage: String?
@@ -31,12 +31,12 @@ public struct NeuroBadge: View {
     // MARK: - Initialization
 
     /// - Parameters:
-    ///   - text: Badge label.
+    ///   - text: Badge label; looked up as a localization key.
     ///   - systemImage: Optional SF Symbol shown before the text. Hidden from VoiceOver.
     ///   - tint: Text and icon color; `nil` uses the theme foreground.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
     public init(
-        _ text: String,
+        _ text: LocalizedStringKey,
         systemImage: String? = nil,
         tint: Color? = nil,
         theme: NeumorphicTheme? = nil
