@@ -105,6 +105,11 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
         max(theme.cornerRadius - trackPadding, 0)
     }
 
+    /// A segment dims while it is pressed, unless it is already the selected one.
+    static func contentOpacity(isPressed: Bool, isSelected: Bool) -> Double {
+        isPressed && !isSelected ? 0.6 : 1
+    }
+
     private static var trackPadding: CGFloat { 4 }
 
     // MARK: - Body
@@ -140,7 +145,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
             .foregroundStyle(selected ? tint : theme.foreground)
             .lineLimit(1)
             .frame(maxWidth: .infinity, minHeight: segmentHeight)
-            .opacity(isPressed && !selected ? 0.6 : 1)
+            .opacity(Self.contentOpacity(isPressed: isPressed, isSelected: selected))
             // Make the whole segment tappable, not just the text, even when it has no pill behind it.
             .contentShape(Rectangle())
             .background {

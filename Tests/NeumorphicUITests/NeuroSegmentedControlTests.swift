@@ -99,6 +99,43 @@ final class NeuroSegmentedControlTests: XCTestCase {
         XCTAssertEqual(mode, .dark)
     }
 
+    func testSelectedIndexFollowsASelectionChangeMadeThroughTheSameBinding() {
+        var stored = 0
+        let control = NeuroSegmentedControl(
+            selection: Binding(get: { stored }, set: { stored = $0 }), titles: titles)
+        XCTAssertEqual(control.selectedIndex, 0)
+        control.select(control.segments[2])
+        XCTAssertEqual(control.selectedIndex, 2)
+        control.select(control.segments[1])
+        XCTAssertEqual(control.selectedIndex, 1)
+        XCTAssertEqual(stored, 1)
+    }
+
+    func testSelectingEachSegmentInTurnWritesEachValueOnce() {
+        var written: [Int] = []
+        var stored = 0
+        let control = NeuroSegmentedControl(
+            selection: Binding(get: { stored }, set: { stored = $0; written.append($0) }), titles: titles)
+        control.segments.forEach { control.select($0) }
+        // Segment 0 is already selected, so only 1 and 2 are written.
+        XCTAssertEqual(written, [1, 2])
+    }
+
+    // MARK: - Pressed state
+
+    func testPressedUnselectedSegmentIsDimmed() {
+        XCTAssertEqual(NeuroSegmentedControl<Int>.contentOpacity(isPressed: true, isSelected: false), 0.6)
+    }
+
+    func testPressedSelectedSegmentIsNotDimmed() {
+        XCTAssertEqual(NeuroSegmentedControl<Int>.contentOpacity(isPressed: true, isSelected: true), 1)
+    }
+
+    func testUnpressedSegmentsAreNotDimmed() {
+        XCTAssertEqual(NeuroSegmentedControl<Int>.contentOpacity(isPressed: false, isSelected: false), 1)
+        XCTAssertEqual(NeuroSegmentedControl<Int>.contentOpacity(isPressed: false, isSelected: true), 1)
+    }
+
     // MARK: - Geometry
 
     func testPillCornerRadiusIsTighterThanTheTrack() {
