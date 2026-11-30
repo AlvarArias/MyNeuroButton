@@ -119,8 +119,8 @@ public struct NeuroTextField: View {
             }
             .contentShape(shape)
             .onTapGesture { isFocused = true }
-            .animation(animation(for: resolved), value: isFocused)
-            .animation(animation(for: resolved), value: isError)
+            .animation(resolved.animation(reduceMotion: reduceMotion), value: isFocused)
+            .animation(resolved.animation(reduceMotion: reduceMotion), value: isError)
 
             if isError, let errorMessage {
                 Text(errorMessage)
@@ -157,9 +157,5 @@ public struct NeuroTextField: View {
     private var ringColor: Color? {
         if isError { return errorColor }
         return isFocused ? focusColor : nil
-    }
-
-    private func animation(for theme: NeumorphicTheme) -> Animation? {
-        reduceMotion ? nil : .easeInOut(duration: theme.animationDuration)
     }
 }

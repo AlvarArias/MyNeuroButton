@@ -120,7 +120,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
         }
         .padding(Self.trackPadding)
         .neumorphicInset(theme: resolved)
-        .animation(reduceMotion ? nil : .easeInOut(duration: resolved.animationDuration), value: selection)
+        .animation(resolved.animation(reduceMotion: reduceMotion), value: selection)
         .accessibilityElement(children: .contain)
     }
 
