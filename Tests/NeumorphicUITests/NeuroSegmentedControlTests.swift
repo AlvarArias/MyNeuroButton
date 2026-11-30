@@ -13,13 +13,13 @@ final class NeuroSegmentedControlTests: XCTestCase {
         return renderer.cgImage?.dataProvider?.data as Data?
     }
 
-    private let titles = ["Day", "Week", "Month"]
+    private let titles: [LocalizedStringKey] = ["Day", "Week", "Month"]
 
     // MARK: - NeuroSegment
 
     func testSegmentDefaults() {
         let segment = NeuroSegment("Day", value: 3)
-        XCTAssertEqual(segment.title, "Day")
+        XCTAssertEqual(segment.title.key, "Day")
         XCTAssertEqual(segment.value, 3)
         XCTAssertNil(segment.systemImage)
         XCTAssertTrue(segment.showsTitle)
@@ -48,7 +48,7 @@ final class NeuroSegmentedControlTests: XCTestCase {
     func testTitlesInitUsesIndicesAsValues() {
         let control = NeuroSegmentedControl(selection: .constant(0), titles: titles)
         XCTAssertEqual(control.segments.map(\.value), [0, 1, 2])
-        XCTAssertEqual(control.segments.map(\.title), titles)
+        XCTAssertEqual(control.segments.map { $0.title.key }, ["Day", "Week", "Month"])
     }
 
     func testStoresCustomValues() {

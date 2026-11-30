@@ -15,7 +15,7 @@ final class NeuroBadgeTests: XCTestCase {
 
     func testDefaults() {
         let badge = NeuroBadge("New")
-        XCTAssertEqual(badge.text, "New")
+        XCTAssertEqual(badge.text.key, "New")
         XCTAssertNil(badge.systemImage)
         XCTAssertNil(badge.tint)
         XCTAssertEqual(badge.theme, .default)
@@ -60,5 +60,10 @@ final class NeuroBadgeTests: XCTestCase {
         let capped = small.cappingShadow(at: 4)
         XCTAssertEqual(capped.normalShadowRadius, 2)
         XCTAssertEqual(capped.pressedShadowRadius, 1)
+    }
+
+    func testKeyHelperReadsTheLocalizationKey() {
+        // Guards the Mirror-based helper: a SwiftUI change must fail here, not in unrelated tests.
+        XCTAssertEqual(LocalizedStringKey("badge.new").key, "badge.new")
     }
 }

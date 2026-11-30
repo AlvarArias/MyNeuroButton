@@ -7,8 +7,8 @@ public struct NeuroSegment<Value: Hashable>: Identifiable {
     /// The value the control's selection takes when this segment is chosen
     public let value: Value
 
-    /// Visible text, and the VoiceOver label
-    public let title: String
+    /// Visible text, and the VoiceOver label; looked up as a localization key
+    public let title: LocalizedStringKey
 
     /// Optional SF Symbol shown before the title
     public let systemImage: String?
@@ -19,12 +19,12 @@ public struct NeuroSegment<Value: Hashable>: Identifiable {
     public var id: Value { value }
 
     /// - Parameters:
-    ///   - title: Visible text and VoiceOver label.
+    ///   - title: Visible text and VoiceOver label; looked up as a localization key.
     ///   - value: Selection value this segment stands for. Keep values unique inside one control;
     ///     if two segments share a value, only the first one is highlighted.
     ///   - systemImage: Optional SF Symbol shown before the title.
     ///   - showsTitle: Pass `false` for an icon-only segment (needs `systemImage`).
-    public init(_ title: String, value: Value, systemImage: String? = nil, showsTitle: Bool = true) {
+    public init(_ title: LocalizedStringKey, value: Value, systemImage: String? = nil, showsTitle: Bool = true) {
         self.title = title
         self.value = value
         self.systemImage = systemImage
@@ -163,13 +163,13 @@ extension NeuroSegmentedControl where Value == Int {
     /// Control whose selection is the index of the chosen title.
     /// - Parameters:
     ///   - selection: Binding to the selected index.
-    ///   - titles: One title per segment, in display order.
+    ///   - titles: One title per segment, in display order; looked up as localization keys.
     ///   - tint: Color of the selected segment's content.
     ///   - segmentHeight: Minimum height of each segment, in points.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
     public init(
         selection: Binding<Int>,
-        titles: [String],
+        titles: [LocalizedStringKey],
         tint: Color = .blue,
         segmentHeight: CGFloat = 36,
         theme: NeumorphicTheme? = nil
