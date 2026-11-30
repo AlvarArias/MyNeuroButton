@@ -203,6 +203,7 @@ Notes that are easy to get wrong:
 - `NeuroSegmentedControl`: segments are identified by position, so duplicate values do not break it (only the first is highlighted). Respects Reduce Motion.
 - Localization (ADR-007): visible text a component receives (`NeuroTextField` title, `NeuroBadge` text, `NeuroSegment` title, `titles:`) is a `LocalizedStringKey`; wrap a runtime `String` with `LocalizedStringKey(str)`.
 - `NeuroTextField`: `title` is a `LocalizedStringKey`. `errorMessage` is exposed to VoiceOver as a hint.
+- `NeuroDivider` is the one documented exception to "no inline shadows" (T-040): it is a 2 pt line, not a surface, drawn as two 1 pt strips of `shadowColor` / `highlightColor` (opacity 0.25 / 0.8). It has no blur, offset or scale; forcing it through `neumorphicInset` would let the 5 pt inner shadows swallow the line. Do not copy this pattern into other components.
 - Small elements (badge, slider knob, segmented pill) cap their shadow radius with the internal `cappingShadow(at:)` so the shadow does not swallow them.
 - Shadows can be clipped by a `ScrollView` / `List` edge: leave padding around raised components.
 
