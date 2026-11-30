@@ -16,6 +16,7 @@ public struct NeuroProgress: View {
     // MARK: - Private Properties
 
     @Environment(\.neumorphicTheme) private var environmentTheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // MARK: - Public Properties
 
@@ -84,7 +85,7 @@ public struct NeuroProgress: View {
                 ring(resolved)
             }
         }
-        .animation(.easeInOut(duration: resolved.animationDuration), value: fraction)
+        .animation(resolved.animation(reduceMotion: reduceMotion), value: fraction)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Progress")
         .accessibilityValue("\(Int((fraction * 100).rounded())) percent")

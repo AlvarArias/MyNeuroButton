@@ -7,6 +7,8 @@ public struct NeuroToggle: View {
 
     // MARK: - Private Properties
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private let explicitTheme: NeumorphicTheme?
 
     // MARK: - Public Properties
@@ -70,7 +72,7 @@ public struct NeuroToggle: View {
             .frame(width: width, height: height)
             // Surface looks pressed while either the finger is down OR the toggle is on
             .neumorphicSurface(theme: theme, isPressed: isPressed || isOn)
-            .animation(.easeInOut(duration: theme.animationDuration), value: isOn)
+            .animation(theme.animation(reduceMotion: reduceMotion), value: isOn)
         }
     }
 }
