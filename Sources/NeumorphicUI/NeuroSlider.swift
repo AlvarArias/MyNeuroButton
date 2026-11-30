@@ -17,6 +17,7 @@ public struct NeuroSlider: View {
 
     @Environment(\.neumorphicTheme) private var environmentTheme
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Resets by itself if SwiftUI cancels the gesture, so the knob can never stay stuck in its pressed look.
     @GestureState private var isDragging = false
     private let explicitTheme: NeumorphicTheme?
@@ -169,7 +170,7 @@ public struct NeuroSlider: View {
                     .modifier(KnobFocusScale(scale: Self.focusedKnobScale, duration: resolved.animationDuration))
                     #endif
                     .offset(x: knobX)
-                    .animation(.easeInOut(duration: resolved.animationDuration), value: isDragging)
+                    .animation(resolved.animation(reduceMotion: reduceMotion), value: isDragging)
             }
             .frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
             .contentShape(Rectangle())

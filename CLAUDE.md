@@ -51,6 +51,7 @@ MyNeuroUI/
 │   │   └── Color+Neumorphic.swift                       ← Color.neumorphicBackground/Foreground
 │   ├── NeumorphicUI/
 │   │   ├── NeumorphicTheme+Relief.swift                 ← internal `cappingShadow(at:)` for small elements
+│   │   ├── NeumorphicTheme+Motion.swift                 ← internal `animation(reduceMotion:)`, nil when Reduce Motion is on
 │   │   ├── NeuroToggle.swift                            ← Toggle
 │   │   ├── NeuroCard.swift                              ← Raised container
 │   │   ├── NeuroBadge.swift                             ← Small label with optional icon
