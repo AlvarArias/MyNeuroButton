@@ -167,7 +167,7 @@ public struct NeuroSlider: View {
                     .frame(width: knobSize, height: knobSize)
                     .neumorphicSurface(theme: knobRelief, isPressed: isDragging)
                     #if os(tvOS)
-                    .modifier(KnobFocusScale(scale: Self.focusedKnobScale, duration: resolved.animationDuration))
+                    .modifier(KnobFocusScale(scale: Self.focusedKnobScale, theme: resolved))
                     #endif
                     .offset(x: knobX)
                     .animation(resolved.animation(reduceMotion: reduceMotion), value: isDragging)
@@ -206,12 +206,12 @@ private struct KnobFocusScale: ViewModifier {
     @Environment(\.isFocused) private var isFocused
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let scale: CGFloat
-    let duration: Double
+    let theme: NeumorphicTheme
 
     func body(content: Content) -> some View {
         content
             .scaleEffect(isFocused ? scale : 1)
-            .animation(reduceMotion ? nil : .easeInOut(duration: duration), value: isFocused)
+            .animation(theme.animation(reduceMotion: reduceMotion), value: isFocused)
     }
 }
 #endif
