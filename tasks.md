@@ -57,7 +57,8 @@ Corregidos en `fix/review-T-007-T-009`: casos límite de `NeuroProgress` (grosor
 - [ ] T-021 **Decidir** si se hace público un único helper de resolución de tema en Core (hoy `theme ?? environmentTheme` se repite en 4 componentes; `NeuroPressable.resolve` es interno).
 - [ ] T-022 Constantes mágicas: topes de sombra de `cappingShadow(at:)` (badge 4, pomo del slider 5, píldora del segmented 5; además espaciado 6, opacidad 0.6 y relleno de pista 4 de `NeuroSegmentedControl`), opacidades 0.25/0.8 del divider y 0.3/0.8 de las sombras. Pasarlas a tokens o a una única fuente en Core.
 - [ ] T-023 `reduceMotion`: `NeuroProgress`, `NeuroToggle` y `NeuroSlider` animan siempre (`NeuroSegmentedControl` ya respeta `reduceMotion`); leer `accessibilityReduceMotion` (encaja con T-014).
-- [ ] T-024 Test helper `pixels` repetido en 5 archivos de test: moverlo a un `TestSupport.swift` por target.
+- [x] T-024 (`feat/T-024-test-support`) Helper `pixels` movido a `Tests/NeumorphicUITests/TestSupport.swift`: sale de 6 archivos (Card, Badge, Progress, Slider, Segmented, Toggle). Quedan aparte a propósito: `NeuroTextFieldTests` (además fija `frame(width: 260)`), `NeumorphicCoreTests` (relleno 20) y `MyNeuroButtonTests` (una sola copia en su target, sin repetición que quitar).
+- [ ] T-037 Unificar las copias de `pixels` que quedaron aparte (`NeuroTextFieldTests`, `NeumorphicCoreTests`, `MyNeuroButtonTests`) con un `pixels(_:padding:width:)` parametrizado (surgió en la revisión de T-024).
 - [x] T-025 Docs: añadir los 5 componentes nuevos (incluido `NeuroSlider`) al árbol y a "Public API" de CLAUDE.md, (incluido en T-018); el ADR-002 ya cubre la técnica del anillo y `cappingShadow(at:)` está descrito en "Piezas clave". Incluido en T-018.
 - `NeuroProgress` debería formatear su valor de accesibilidad con `.percent` como hace `NeuroSlider` (localizado) en vez de "N percent" fijo (hallado en T-010; parte de T-014).
 

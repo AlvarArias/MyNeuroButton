@@ -77,13 +77,6 @@ final class NeuroToggleTests: XCTestCase {
         XCTAssertNotNil(ImageRenderer(content: view).cgImage)
     }
 
-    /// Raw pixel bytes of a rendered view, used to prove that a theme really changes the output.
-    private func pixels<V: View>(_ view: V) -> Data? {
-        let renderer = ImageRenderer(content: view.padding(30))
-        renderer.scale = 1
-        return renderer.cgImage?.dataProvider?.data as Data?
-    }
-
     func testEnvironmentThemeChangesRenderedToggle() throws {
         let themed = NeumorphicTheme(cornerRadius: 45)
         func toggle() -> NeuroToggle { NeuroToggle(icon: "star", iconFilled: "star.fill", isOn: .constant(false)) }
