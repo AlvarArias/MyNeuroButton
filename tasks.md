@@ -79,7 +79,7 @@ Corregidos en `fix/review-T-011`: con valores de segmento repetidos el control s
 - [ ] T-031 Dynamic Type en `NeuroSegmentedControl`: `lineLimit(1)` recorta títulos con tamaños grandes; valorar `minimumScaleFactor` o disposición vertical (parte de T-014).
 - [ ] T-032 Verificar en un dispositivo que VoiceOver anuncia "seleccionado" en el segmento activo (el rasgo está sobre un `Button`).
 - [x] T-035 (`fix/tvos-focus-indicator`) tvOS: `NeuroToggle` y `MyNeuroButton` no mostraban foco (probado por el propietario en el simulador: «no se ve ningún foco»). `NeuroPressable` agranda el control un 10 % mientras tiene foco y quita el borde blanco del sistema (estilo de botón propio en tvOS: `focusEffectDisabled` solo no bastaba), que era grande y no seguía la forma del botón (visto por el propietario en el simulador; el Canvas de Xcode no muestra el foco). Fusionado en el PR #11. Prueba manual del propietario en el simulador de tvOS (2026-11-27): OK. `NeuroSlider` sigue pendiente (T-026).
-- [ ] T-033 Tests que faltan en `NeuroSegmentedControl`: estado pulsado (opacidad 0.6) y cambio de selección con un binding con estado.
+- [x] T-033 (`feat/T-033-segmented-tests`) Tests de `NeuroSegmentedControl`: opacidad del segmento pulsado (0,6 si no está seleccionado) y cambio de selección con un binding con estado. Para poder probar la opacidad se extrajo `contentOpacity(isPressed:isSelected:)` (sin cambio de comportamiento).
 
 ## Decisiones del propietario (2026-11-26)
 - D1 Mínimo iOS 17 / macOS 14 / tvOS 17: se mantiene (ADR-004). D2 visionOS queda fuera por ahora. D3 `NeuroPressable` se queda en `NeumorphicCore` (ADR-006). D4 Localización por `LocalizedStringKey` (T-029).
@@ -87,3 +87,4 @@ Corregidos en `fix/review-T-011`: con valores de segmento repetidos el control s
 
 ## Tareas nuevas
 - [ ] T-034 Halo alrededor del icono de `NeuroToggle` (la sombra se aplica a toda la cara del botón, icono incluido; ya venía así antes de la Fase 1). **Primero lo prueba y lo valora el propietario**; solo se arregla si le molesta.
+- [ ] T-040 **Decidir** `NeuroDivider`: dibuja su surco con los colores de sombra del tema (opacidades 0.25/0.8) sin pasar por `neumorphicSurface` ni `neumorphicInset`, lo que se salta la regla de "nunca sombras en línea" de `CLAUDE.md`. Opciones: dejarlo como excepción documentada (es una línea, no una superficie) o pasarlo por `NeumorphicInset` con una forma fina (surgió al hacer el diagrama de arquitectura).
