@@ -63,7 +63,7 @@ MyNeuroUI/
 │       └── MyNeuroButton.swift                          ← Legacy button (backward compat)
 └── Tests/
     ├── NeumorphicCoreTests/                             ← NeumorphicCoreTests, NeuroPressableTests
-    ├── NeumorphicUITests/                               ← one `Neuro<Name>Tests.swift` per component
+    ├── NeumorphicUITests/                               ← one `Neuro<Name>Tests.swift` per component + `TestSupport.swift` (shared `pixels` helper)
     └── MyNeuroButtonTests/
         └── MyNeuroButtonTests.swift
 ```

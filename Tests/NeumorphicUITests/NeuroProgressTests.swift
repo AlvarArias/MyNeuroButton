@@ -7,12 +7,6 @@ import XCTest
 @MainActor
 final class NeuroProgressTests: XCTestCase {
 
-    private func pixels<V: View>(_ view: V) -> Data? {
-        let renderer = ImageRenderer(content: view.padding(30))
-        renderer.scale = 1
-        return renderer.cgImage?.dataProvider?.data as Data?
-    }
-
     // MARK: - Defaults
 
     func testDefaults() {
