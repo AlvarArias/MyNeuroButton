@@ -113,10 +113,10 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
 
     /// A segment dims while it is pressed, unless it is already the selected one.
     static func contentOpacity(isPressed: Bool, isSelected: Bool) -> Double {
-        isPressed && !isSelected ? 0.6 : 1
+        isPressed && !isSelected ? NeuroMetrics.pressedSegmentOpacity : 1
     }
 
-    private static var trackPadding: CGFloat { 4 }
+    private static var trackPadding: CGFloat { NeuroMetrics.segmentTrackPadding }
 
     // MARK: - Body
 
@@ -140,7 +140,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
 
     private func segmentView(_ segment: NeuroSegment<Value>, isSelected selected: Bool) -> some View {
         NeuroPressable(theme: explicitTheme, action: { select(segment) }) { isPressed, theme in
-            HStack(spacing: 6) {
+            HStack(spacing: NeuroMetrics.segmentContentSpacing) {
                 if let systemImage = segment.systemImage {
                     Image(systemName: systemImage)
                 }
@@ -163,7 +163,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
                         cornerRadius: Self.pillCornerRadius(for: theme, trackPadding: Self.trackPadding)
                     )
                     .fill(theme.background)
-                    .neumorphicSurface(theme: theme.cappingShadow(at: 5), isPressed: isPressed)
+                    .neumorphicSurface(theme: theme.cappingShadow(at: NeuroMetrics.pillShadowCap), isPressed: isPressed)
                     .matchedGeometryEffect(id: "pill", in: pillNamespace)
                 }
             }

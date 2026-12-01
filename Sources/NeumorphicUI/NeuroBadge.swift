@@ -52,7 +52,7 @@ public struct NeuroBadge: View {
     public var body: some View {
         let resolved = explicitTheme ?? environmentTheme
         // Badges are small: cap the shadow so it does not swallow the label.
-        let relief = resolved.cappingShadow(at: 4)
+        let relief = resolved.cappingShadow(at: NeuroMetrics.badgeShadowCap)
 
         HStack(spacing: 4) {
             if let systemImage {

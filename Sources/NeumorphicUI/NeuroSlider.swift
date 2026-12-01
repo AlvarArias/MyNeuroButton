@@ -143,7 +143,7 @@ public struct NeuroSlider: View {
     public var body: some View {
         let resolved = explicitTheme ?? environmentTheme
         let fraction = Self.fraction(of: value, in: range)
-        let knobRelief = resolved.cappingShadow(at: 5)
+        let knobRelief = resolved.cappingShadow(at: NeuroMetrics.knobShadowCap)
         let height = max(knobSize, trackHeight)
 
         GeometryReader { proxy in

@@ -46,11 +46,12 @@ MyNeuroUI/
 │   │   ├── NeumorphicTheme.swift                        ← Design tokens struct, `.default` and `.dark`
 │   │   ├── NeumorphicEnvironment.swift                  ← `neumorphicTheme` Environment value + adaptive light/dark modifier
 │   │   ├── NeumorphicSurface.swift                      ← Raised/pressed ViewModifier + View extension
+│   │   ├── NeumorphicOpacity.swift                      ← internal opacities of `NeumorphicSurface` / `NeumorphicInset` (T-022)
 │   │   ├── NeumorphicInset.swift                        ← Sunken (inner shadow) ViewModifier, generic over the shape
 │   │   ├── NeuroPressable.swift                         ← Button + press tracking + theme resolution, base of pressable components
 │   │   └── Color+Neumorphic.swift                       ← Color.neumorphicBackground/Foreground
 │   ├── NeumorphicUI/
-│   │   ├── NeumorphicTheme+Relief.swift                 ← internal `cappingShadow(at:)` for small elements
+│   │   ├── NeumorphicTheme+Relief.swift                 ← internal `cappingShadow(at:)` for small elements + `NeuroMetrics` (named per-component sizes and opacities, T-022)
 │   │   ├── NeumorphicTheme+Motion.swift                 ← internal `animation(reduceMotion:)`, nil when Reduce Motion is on
 │   │   ├── NeuroToggle.swift                            ← Toggle
 │   │   ├── NeuroCard.swift                              ← Raised container
@@ -63,8 +64,8 @@ MyNeuroUI/
 │   └── MyNeuroButton/
 │       └── MyNeuroButton.swift                          ← Legacy button (backward compat)
 └── Tests/
-    ├── NeumorphicCoreTests/                             ← NeumorphicCoreTests, NeuroPressableTests
-    ├── NeumorphicUITests/                               ← one `Neuro<Name>Tests.swift` per component + `TestSupport.swift` (shared `pixels` helper)
+    ├── NeumorphicCoreTests/                             ← NeumorphicCoreTests, NeuroPressableTests, NeumorphicOpacityTests
+    ├── NeumorphicUITests/                               ← one `Neuro<Name>Tests.swift` per component + `NeuroMetricsTests.swift` + `TestSupport.swift` (shared `pixels` helper)
     └── MyNeuroButtonTests/
         └── MyNeuroButtonTests.swift
 ```
@@ -204,7 +205,7 @@ Notes that are easy to get wrong:
 - `NeuroSegmentedControl`: segments are identified by position, so duplicate values do not break it (only the first is highlighted). Respects Reduce Motion.
 - Localization (ADR-007): visible text a component receives (`NeuroTextField` title, `NeuroBadge` text, `NeuroSegment` title, `titles:`) is a `LocalizedStringKey`; wrap a runtime `String` with `LocalizedStringKey(str)`.
 - `NeuroTextField`: `title` is a `LocalizedStringKey`. `errorMessage` is exposed to VoiceOver as a hint.
-- `NeuroDivider` is the one documented exception to "no inline shadows" (T-040): it is a 2 pt line, not a surface, drawn as two 1 pt strips of `shadowColor` / `highlightColor` (opacity 0.25 / 0.8). It has no blur, offset or scale; forcing it through `neumorphicInset` would let the 5 pt inner shadows swallow the line. Do not copy this pattern into other components.
+- `NeuroDivider` is the one documented exception to "no inline shadows" (T-040): it is a 2 pt line, not a surface, drawn as two 1 pt strips of `shadowColor` / `highlightColor` (opacity 0.25 / 0.8, constants `NeuroMetrics.dividerShadowOpacity` / `dividerHighlightOpacity`). It has no blur, offset or scale; forcing it through `neumorphicInset` would let the 5 pt inner shadows swallow the line. Do not copy this pattern into other components.
 - Small elements (badge, slider knob, segmented pill) cap their shadow radius with the internal `cappingShadow(at:)` so the shadow does not swallow them.
 - Shadows can be clipped by a `ScrollView` / `List` edge: leave padding around raised components.
 

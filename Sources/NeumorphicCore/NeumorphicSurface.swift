@@ -17,13 +17,13 @@ public struct NeumorphicSurface: ViewModifier {
         return content
             .scaleEffect(isPressed ? 0.95 : 1.0)
             .shadow(
-                color: theme.shadowColor.opacity(isPressed ? 0.1 : 0.3),
+                color: theme.shadowColor.opacity(NeumorphicOpacity.surfaceShadow(isPressed: isPressed)),
                 radius: radius,
                 x: radius,
                 y: radius
             )
             .shadow(
-                color: theme.highlightColor.opacity(isPressed ? 0.4 : 0.8),
+                color: theme.highlightColor.opacity(NeumorphicOpacity.surfaceHighlight(isPressed: isPressed)),
                 radius: radius,
                 x: -(radius / 2),
                 y: -(radius / 2)

@@ -30,14 +30,14 @@ public struct NeumorphicInset<S: Shape>: ViewModifier {
                 .fill(theme.background)
                 .overlay {
                     shape
-                        .stroke(theme.shadowColor.opacity(0.3), lineWidth: radius)
+                        .stroke(theme.shadowColor.opacity(NeumorphicOpacity.insetShadow), lineWidth: radius)
                         .blur(radius: radius / 2)
                         .offset(x: offset, y: offset)
                         .mask(shape)
                 }
                 .overlay {
                     shape
-                        .stroke(theme.highlightColor.opacity(0.8), lineWidth: radius)
+                        .stroke(theme.highlightColor.opacity(NeumorphicOpacity.insetHighlight), lineWidth: radius)
                         .blur(radius: radius / 2)
                         .offset(x: -offset, y: -offset)
                         .mask(shape)

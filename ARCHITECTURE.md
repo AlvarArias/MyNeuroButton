@@ -15,9 +15,9 @@ Reglas:
 
 ## Piezas clave
 - `NeumorphicTheme` (struct `Sendable`): fondo, foreground, radios, duración de animación, radios de sombra.
-- `NeumorphicSurface`: superficie elevada/presionada (escala + par de sombras).
+- `NeumorphicSurface`: superficie elevada/presionada (escala + par de sombras). Sus opacidades y las de `NeumorphicInset` viven en el enum interno `NeumorphicOpacity` (Core): constantes con nombre, no tokens públicos (T-022).
 - `NeumorphicInset<S: Shape>`: superficie hundida (sombra interior) en cualquier forma; `.neumorphicInset(theme:)` usa `RoundedRectangle` y `.neumorphicInset(in:theme:)` acepta otra forma. Para TextField, Slider y Progress.
-- Componentes de `NeumorphicUI`: `NeuroToggle`, `NeuroCard`, `NeuroBadge`, `NeuroDivider`, `NeuroProgress`, `NeuroSlider`, `NeuroSegmentedControl` (con `NeuroSegment`; cada segmento es un `NeuroPressable`). Helper interno `NeumorphicTheme.cappingShadow(at:)` (`NeumorphicTheme+Relief.swift`) limita el radio de sombra de elementos pequeños (badge: 4, pomo del slider: 5, píldora del segmented: 5). Helper interno `NeumorphicTheme.animation(reduceMotion:)` (`NeumorphicTheme+Motion.swift`) devuelve `nil` con "Reducir movimiento" activo; los componentes de UI lo usan para sus animaciones.
+- Componentes de `NeumorphicUI`: `NeuroToggle`, `NeuroCard`, `NeuroBadge`, `NeuroDivider`, `NeuroProgress`, `NeuroSlider`, `NeuroSegmentedControl` (con `NeuroSegment`; cada segmento es un `NeuroPressable`). Helper interno `NeumorphicTheme.cappingShadow(at:)` (`NeumorphicTheme+Relief.swift`) limita el radio de sombra de elementos pequeños (badge: 4, pomo del slider: 5, píldora del segmented: 5); esos valores, el espaciado del segmented y las opacidades del divider son constantes del enum interno `NeuroMetrics` (T-022). Helper interno `NeumorphicTheme.animation(reduceMotion:)` (`NeumorphicTheme+Motion.swift`) devuelve `nil` con "Reducir movimiento" activo; los componentes de UI lo usan para sus animaciones.
 - Tema por `Environment` (ADR-003), presets `.default` y `.dark` (ADR-005).
 - `NeuroPressable` (ADR-006): botón con seguimiento de pulsación y resolución de tema, base de los componentes pulsables.
 
