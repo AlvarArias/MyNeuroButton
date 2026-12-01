@@ -133,7 +133,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
         .neumorphicInset(theme: resolved)
         .animation(resolved.animation(reduceMotion: reduceMotion), value: selection)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(accessibilityLabel ?? "")
+        .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
     }
 
     // MARK: - Private Views

@@ -93,8 +93,13 @@ public struct NeuroProgress: View {
         }
         .animation(resolved.animation(reduceMotion: reduceMotion), value: fraction)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityLabel ?? "")
-        .accessibilityValue(Text(fraction.formatted(.percent.precision(.fractionLength(0)))))
+        .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
+        .accessibilityValue(Text(accessibilityPercent))
+    }
+
+    /// Completed share as a localized percentage, e.g. "50%".
+    var accessibilityPercent: String {
+        fraction.formatted(.percent.precision(.fractionLength(0)))
     }
 
     // MARK: - Private Views
