@@ -34,8 +34,8 @@ public struct NeuroDivider: View {
 
     public var body: some View {
         let resolved = explicitTheme ?? environmentTheme
-        let dark = resolved.shadowColor.opacity(0.25)
-        let light = resolved.highlightColor.opacity(0.8)
+        let dark = resolved.shadowColor.opacity(NeuroMetrics.dividerShadowOpacity)
+        let light = resolved.highlightColor.opacity(NeuroMetrics.dividerHighlightOpacity)
 
         switch axis {
         case .horizontal:
