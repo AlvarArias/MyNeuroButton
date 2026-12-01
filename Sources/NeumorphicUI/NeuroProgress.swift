@@ -35,6 +35,9 @@ public struct NeuroProgress: View {
     /// Thickness of the bar, or of the ring line, in points. Negative values count as 0; a ring never exceeds half its frame.
     public let thickness: CGFloat
 
+    /// Optional VoiceOver label; without one VoiceOver reads only the value
+    public let accessibilityLabel: LocalizedStringKey?
+
     private let explicitTheme: NeumorphicTheme?
 
     /// Theme given at init, or `.default` when none was given. When none was given the
@@ -49,6 +52,7 @@ public struct NeuroProgress: View {
     ///   - style: `.bar` or `.ring`.
     ///   - tint: Color of the filled part.
     ///   - thickness: Bar height or ring line width, in points.
+    ///   - accessibilityLabel: Optional VoiceOver label.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
     public init(
         value: Double,
@@ -56,6 +60,7 @@ public struct NeuroProgress: View {
         style: Style = .bar,
         tint: Color = .blue,
         thickness: CGFloat = 16,
+        accessibilityLabel: LocalizedStringKey? = nil,
         theme: NeumorphicTheme? = nil
     ) {
         self.value = value
@@ -63,6 +68,7 @@ public struct NeuroProgress: View {
         self.style = style
         self.tint = tint
         self.thickness = max(thickness, 0)
+        self.accessibilityLabel = accessibilityLabel
         self.explicitTheme = theme
     }
 
@@ -87,8 +93,13 @@ public struct NeuroProgress: View {
         }
         .animation(resolved.animation(reduceMotion: reduceMotion), value: fraction)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Progress")
-        .accessibilityValue("\(Int((fraction * 100).rounded())) percent")
+        .modifier(OptionalAccessibilityLabel(label: accessibilityLabel))
+        .accessibilityValue(Text(accessibilityPercent))
+    }
+
+    /// Completed share as a localized percentage, e.g. "50%".
+    var accessibilityPercent: String {
+        fraction.formatted(.percent.precision(.fractionLength(0)))
     }
 
     // MARK: - Private Views

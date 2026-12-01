@@ -191,15 +191,16 @@ All components are `@MainActor public struct … : View` in `NeumorphicUI` (exce
 | `NeuroCard` | Raised container | `init(padding: CGFloat = 16, theme:, content:)` |
 | `NeuroBadge` | Small label | `init(_ text: LocalizedStringKey, systemImage:tint:theme:)` |
 | `NeuroDivider` | Groove line | `init(_ axis: Axis = .horizontal, theme:)` |
-| `NeuroProgress` | Bar or ring | `init(value:total: = 1, style: = .bar, tint:thickness:theme:)`, `Style` is `.bar` / `.ring` |
+| `NeuroProgress` | Bar or ring | `init(value:total: = 1, style: = .bar, tint:thickness:accessibilityLabel:theme:)`, `Style` is `.bar` / `.ring` |
 | `NeuroSlider` | Drag slider | `init(value: Binding<Double>, in: = 0...1, step:tint:trackHeight:knobSize:accessibilityLabel:theme:)` |
-| `NeuroSegmentedControl` | Sliding-pill selector | `init(selection:segments:tint:segmentHeight:theme:)` and `init(selection: Binding<Int>, titles:tint:segmentHeight:theme:)`; segments are `NeuroSegment(_ title:value:systemImage:showsTitle:)` |
+| `NeuroSegmentedControl` | Sliding-pill selector | `init(selection:segments:tint:segmentHeight:accessibilityLabel:theme:)` and `init(selection: Binding<Int>, titles:tint:segmentHeight:accessibilityLabel:theme:)`; segments are `NeuroSegment(_ title:value:systemImage:showsTitle:)` |
 | `NeuroTextField` | Sunken text field | `init(_ title: LocalizedStringKey, text:systemImage:isSecure:isError:errorMessage:focusColor:errorColor:fieldHeight:theme:)` |
 
 Notes that are easy to get wrong:
 - `NeuroToggle`: the surface stays depressed while `isOn == true`: `.neumorphicSurface(theme: theme, isPressed: isPressed || isOn)`.
 - `NeuroProgress`: `value` is a plain `Double` (not a binding), clamped to `0...total`; a non-positive `total` counts as empty.
 - `NeuroSlider`: on tvOS it is controlled with `onMoveCommand` (left/right) and shows focus by growing its knob (`focusedKnobScale`, honours Reduce Motion; T-026). Drag respects `layoutDirection`. Exposes VoiceOver `adjustable` actions.
+- Accessibility labels (ADR-008): `NeuroSlider`, `NeuroProgress` and `NeuroSegmentedControl` take `accessibilityLabel: LocalizedStringKey? = nil`; with no label none is invented (VoiceOver reads role and value). Apply it with `OptionalAccessibilityLabel`, never `accessibilityLabel("")`.
 - `NeuroSegmentedControl`: segments are identified by position, so duplicate values do not break it (only the first is highlighted). Respects Reduce Motion.
 - Localization (ADR-007): visible text a component receives (`NeuroTextField` title, `NeuroBadge` text, `NeuroSegment` title, `titles:`) is a `LocalizedStringKey`; wrap a runtime `String` with `LocalizedStringKey(str)`.
 - `NeuroTextField`: `title` is a `LocalizedStringKey`. `errorMessage` is exposed to VoiceOver as a hint.
@@ -252,7 +253,7 @@ Pressable components (`NeuroToggle`, `MyNeuroButton`, each `NeuroSegmentedContro
 2. Mark the struct `@MainActor` and conform to `View`
 3. Accept `theme: NeumorphicTheme? = nil`; keep `private let explicitTheme` + `public var theme: NeumorphicTheme { explicitTheme ?? .default }`, read `@Environment(\.neumorphicTheme)` and resolve `explicitTheme ?? environmentTheme` in `body` (ADR-003)
 4. Pressable component: build it on `NeuroPressable` and use the `isPressed` / `theme` it hands to `label`. Static component: apply `.neumorphicSurface(theme:isPressed:)` (raised) or `.neumorphicInset(theme:)` / `.neumorphicInset(in:theme:)` (sunken) — never write shadow/scale inline
-5. Add an accessibility label/value and respect `accessibilityReduceMotion` when animating
+5. Add an accessibility value and an optional `accessibilityLabel` (ADR-008), and respect `accessibilityReduceMotion` when animating
 6. Create `Tests/NeumorphicUITests/<ComponentName>Tests.swift` with init, defaults, and binding/action tests
 
 ### Adding parameters to an existing component

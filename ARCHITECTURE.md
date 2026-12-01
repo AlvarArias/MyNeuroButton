@@ -66,5 +66,11 @@ Decisión: todo texto visible que el componente recibe del llamador es `Localize
 Por qué no un init genérico `StringProtocol` ahora: se solaparía con los literales y se decide aparte (ver tasks.md).
 Compatibilidad: `NeuroBadge` y `NeuroSegmentedControl` no estaban en `v1.0.0`, así que no hay consumidores publicados que rompan.
 
+### ADR-008 — Etiquetas de accesibilidad opcionales, sin valor por defecto (aceptada, T-027)
+Contexto: `NeuroSlider` tenía `accessibilityLabel` opcional, `NeuroProgress` usaba "Progress" fijo en inglés y `NeuroSegmentedControl` no tenía etiqueta.
+Decisión: los tres reciben `accessibilityLabel: LocalizedStringKey? = nil` antes de `theme`. Sin etiqueta no se inventa ninguna (VoiceOver dice rol y valor). Se aplica solo si existe (`OptionalAccessibilityLabel`), para que una cadena vacía no sobrescriba lo que SwiftUI infiere. El valor de `NeuroProgress` usa `.percent` localizado.
+Consecuencia: `NeuroProgress` deja de anunciar "Progress"; quien lo quiera pasa su propia etiqueta. Mencionarlo en las notas de versión.
+Descartado: etiqueta por defecto localizada (exige catálogo de cadenas) y parámetro obligatorio (rompe la API).
+
 ## Versionado
 SemVer. Añadir API = minor. Subir mínimo de plataforma o quitar `MyNeuroButton` = major.
