@@ -62,6 +62,9 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
     /// Minimum height of each segment, in points
     public let segmentHeight: CGFloat
 
+    /// Optional VoiceOver label for the whole control
+    public let accessibilityLabel: LocalizedStringKey?
+
     /// Theme given at init, or `.default` when none was given. When none was given the
     /// environment theme is applied at render time (ADR-003), which this property cannot see.
     public var theme: NeumorphicTheme { explicitTheme ?? .default }
@@ -73,18 +76,21 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
     ///   - segments: The options, in display order.
     ///   - tint: Color of the selected segment's content.
     ///   - segmentHeight: Minimum height of each segment, in points.
+    ///   - accessibilityLabel: Optional VoiceOver label for the whole control.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
     public init(
         selection: Binding<Value>,
         segments: [NeuroSegment<Value>],
         tint: Color = .blue,
         segmentHeight: CGFloat = 36,
+        accessibilityLabel: LocalizedStringKey? = nil,
         theme: NeumorphicTheme? = nil
     ) {
         self._selection = selection
         self.segments = segments
         self.tint = tint
         self.segmentHeight = max(segmentHeight, 0)
+        self.accessibilityLabel = accessibilityLabel
         self.explicitTheme = theme
     }
 
@@ -127,6 +133,7 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
         .neumorphicInset(theme: resolved)
         .animation(resolved.animation(reduceMotion: reduceMotion), value: selection)
         .accessibilityElement(children: .contain)
+        .accessibilityLabel(accessibilityLabel ?? "")
     }
 
     // MARK: - Private Views
@@ -144,6 +151,8 @@ public struct NeuroSegmentedControl<Value: Hashable>: View {
             .font(.subheadline.weight(selected ? .semibold : .regular))
             .foregroundStyle(selected ? tint : theme.foreground)
             .lineLimit(1)
+            // Large Dynamic Type sizes shrink the title instead of clipping it.
+            .minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity, minHeight: segmentHeight)
             .opacity(Self.contentOpacity(isPressed: isPressed, isSelected: selected))
             // Make the whole segment tappable, not just the text, even when it has no pill behind it.
@@ -171,12 +180,14 @@ extension NeuroSegmentedControl where Value == Int {
     ///   - titles: One title per segment, in display order; looked up as localization keys.
     ///   - tint: Color of the selected segment's content.
     ///   - segmentHeight: Minimum height of each segment, in points.
+    ///   - accessibilityLabel: Optional VoiceOver label for the whole control.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
     public init(
         selection: Binding<Int>,
         titles: [LocalizedStringKey],
         tint: Color = .blue,
         segmentHeight: CGFloat = 36,
+        accessibilityLabel: LocalizedStringKey? = nil,
         theme: NeumorphicTheme? = nil
     ) {
         self.init(
@@ -184,6 +195,7 @@ extension NeuroSegmentedControl where Value == Int {
             segments: titles.enumerated().map { NeuroSegment($0.element, value: $0.offset) },
             tint: tint,
             segmentHeight: segmentHeight,
+            accessibilityLabel: accessibilityLabel,
             theme: theme)
     }
 }

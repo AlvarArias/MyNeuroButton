@@ -37,6 +37,13 @@ final class NeuroSegmentedControlTests: XCTestCase {
         XCTAssertEqual(control.tint, .blue)
         XCTAssertEqual(control.segmentHeight, 36)
         XCTAssertEqual(control.theme, .default)
+        XCTAssertNil(control.accessibilityLabel)
+    }
+
+    func testStoresAccessibilityLabel() {
+        let control = NeuroSegmentedControl(
+            selection: .constant(0), titles: titles, accessibilityLabel: "Sort order")
+        XCTAssertNotNil(control.accessibilityLabel)
     }
 
     func testTitlesInitUsesIndicesAsValues() {

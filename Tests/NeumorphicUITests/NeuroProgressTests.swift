@@ -16,6 +16,11 @@ final class NeuroProgressTests: XCTestCase {
         XCTAssertEqual(progress.tint, .blue)
         XCTAssertEqual(progress.thickness, 16)
         XCTAssertEqual(progress.theme, .default)
+        XCTAssertNil(progress.accessibilityLabel)
+    }
+
+    func testStoresAccessibilityLabel() {
+        XCTAssertNotNil(NeuroProgress(value: 0.5, accessibilityLabel: "Upload").accessibilityLabel)
     }
 
     func testStoresCustomValues() {
