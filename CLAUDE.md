@@ -193,7 +193,7 @@ All components are `@MainActor public struct … : View` in `NeumorphicUI` (exce
 | `NeuroBadge` | Small label | `init(_ text: LocalizedStringKey, systemImage:tint:theme:)` |
 | `NeuroDivider` | Groove line | `init(_ axis: Axis = .horizontal, theme:)` |
 | `NeuroProgress` | Bar or ring | `init(value:total: = 1, style: = .bar, tint:thickness:accessibilityLabel:theme:)`, `Style` is `.bar` / `.ring` |
-| `NeuroSlider` | Drag slider | `init(value: Binding<Double>, in: = 0...1, step:tint:trackHeight:knobSize:accessibilityLabel:theme:)` |
+| `NeuroSlider` | Drag slider | `init(value: Binding<Double>, in: = 0...1, step:tint:thickness:knobSize:accessibilityLabel:theme:)` |
 | `NeuroSegmentedControl` | Sliding-pill selector | `init(selection:segments:tint:segmentHeight:accessibilityLabel:theme:)` and `init(selection: Binding<Int>, titles:tint:segmentHeight:accessibilityLabel:theme:)`; segments are `NeuroSegment(_ title:value:systemImage:showsTitle:)` |
 | `NeuroTextField` | Sunken text field | `init(_ title: LocalizedStringKey, text:systemImage:isSecure:isError:errorMessage:focusColor:errorColor:fieldHeight:theme:)` |
 

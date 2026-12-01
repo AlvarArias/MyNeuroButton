@@ -37,7 +37,7 @@ public struct NeuroSlider: View {
     public let tint: Color
 
     /// Height of the sunken track, in points
-    public let trackHeight: CGFloat
+    public let thickness: CGFloat
 
     /// Diameter of the knob, in points
     public let knobSize: CGFloat
@@ -56,7 +56,7 @@ public struct NeuroSlider: View {
     ///   - range: Allowed values. Defaults to 0...1.
     ///   - step: Spacing between selectable values; `nil` or a non-positive number means continuous.
     ///   - tint: Color of the filled part of the track.
-    ///   - trackHeight: Height of the sunken track, in points.
+    ///   - thickness: Height of the sunken track, in points.
     ///   - knobSize: Diameter of the knob, in points.
     ///   - accessibilityLabel: Optional VoiceOver label.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
@@ -65,7 +65,7 @@ public struct NeuroSlider: View {
         in range: ClosedRange<Double> = 0...1,
         step: Double? = nil,
         tint: Color = .blue,
-        trackHeight: CGFloat = 16,
+        thickness: CGFloat = 16,
         knobSize: CGFloat = 32,
         accessibilityLabel: LocalizedStringKey? = nil,
         theme: NeumorphicTheme? = nil
@@ -74,7 +74,7 @@ public struct NeuroSlider: View {
         self.range = range
         self.step = step
         self.tint = tint
-        self.trackHeight = max(trackHeight, 0)
+        self.thickness = max(thickness, 0)
         self.knobSize = max(knobSize, 0)
         self.accessibilityLabel = accessibilityLabel
         self.explicitTheme = theme
@@ -144,7 +144,7 @@ public struct NeuroSlider: View {
         let resolved = explicitTheme ?? environmentTheme
         let fraction = Self.fraction(of: value, in: range)
         let knobRelief = resolved.cappingShadow(at: NeuroMetrics.knobShadowCap)
-        let height = max(knobSize, trackHeight)
+        let height = max(knobSize, thickness)
 
         GeometryReader { proxy in
             let travel = max(proxy.size.width - knobSize, 0)
@@ -154,12 +154,12 @@ public struct NeuroSlider: View {
 
             ZStack(alignment: .leading) {
                 Color.clear
-                    .frame(height: trackHeight)
+                    .frame(height: thickness)
                     .neumorphicInset(in: Capsule(), theme: resolved)
 
                 Capsule()
                     .fill(tint)
-                    .frame(width: fillWidth, height: max(trackHeight - fillInset * 2, 0))
+                    .frame(width: fillWidth, height: max(thickness - fillInset * 2, 0))
                     .padding(.leading, fillInset)
 
                 Circle()
