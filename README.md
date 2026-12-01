@@ -54,25 +54,27 @@ All components live in the `NeumorphicUI` library (`MyNeuroButton` has its own).
 In Xcode: **File → Add Package Dependencies**, then enter the repository URL:
 
 ```
-https://github.com/AlvarArias/MyNeuroButton
+https://github.com/AlvarArias/MyNeuroUI
 ```
 
 Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/AlvarArias/MyNeuroButton.git", from: "1.1.0")
+    .package(url: "https://github.com/AlvarArias/MyNeuroUI.git", from: "1.1.0")
 ],
 targets: [
     .target(
         name: "YourApp",
         dependencies: [
-            .product(name: "NeumorphicUI", package: "MyNeuroButton"),
-            .product(name: "NeumorphicCore", package: "MyNeuroButton"),
+            .product(name: "NeumorphicUI", package: "MyNeuroUI"),
+            .product(name: "NeumorphicCore", package: "MyNeuroUI"),
         ]
     )
 ]
 ```
+
+> The repository used to be called `MyNeuroButton`. GitHub redirects the old URL, so existing projects keep resolving. New projects should use the `MyNeuroUI` URL above. The `MyNeuroButton` *library* (see below) keeps its name.
 
 The package exposes three libraries:
 

@@ -17,6 +17,7 @@ Adds a component library on top of `v1.0.0` (which shipped `MyNeuroButton`, `Neu
 - **tvOS:** focus feedback for `NeuroToggle` and `MyNeuroButton` (they grow while focused), a focusable `NeuroSlider` controlled with the remote.
 
 ### Changed
+- The repository is renamed from `MyNeuroButton` to **`MyNeuroUI`**, matching the package name in `Package.swift`. The old URL redirects. In `.product(name:package:)`, the package is now `"MyNeuroUI"`. The `MyNeuroButton` library product is unchanged.
 - Components take `theme: NeumorphicTheme? = nil` instead of `theme: NeumorphicTheme = .default`. Calls that pass or omit `theme:` keep compiling. When no theme is given, the environment theme applies, so on a view inside `.neumorphicTheme(...)` the component now follows it. The public `theme` property stays non-optional (the explicit theme or `.default`) and does **not** reflect the environment.
 - Minimum platforms lowered from iOS 26 / macOS 26 / tvOS 26 to **iOS 17 / macOS 14 / tvOS 17** (ADR-004). Swift 6.2 and Xcode 26 are still required to build the package.
 
