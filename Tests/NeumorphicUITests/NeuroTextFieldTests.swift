@@ -7,10 +7,9 @@ import XCTest
 @MainActor
 final class NeuroTextFieldTests: XCTestCase {
 
-    private func pixels<V: View>(_ view: V) -> Data? {
-        let renderer = ImageRenderer(content: view.padding(30).frame(width: 260))
-        renderer.scale = 1
-        return renderer.cgImage?.dataProvider?.data as Data?
+    /// Renders at the fixed width the field needs to lay out.
+    private func fieldPixels<V: View>(_ view: V) -> Data? {
+        pixels(view, width: 260)
     }
 
     func testDefaults() {
@@ -64,9 +63,9 @@ final class NeuroTextFieldTests: XCTestCase {
     }
 
     func testErrorStateChangesTheRender() throws {
-        let valid = try XCTUnwrap(pixels(NeuroTextField("Name", text: .constant("x"))))
+        let valid = try XCTUnwrap(fieldPixels(NeuroTextField("Name", text: .constant("x"))))
         let invalid = try XCTUnwrap(
-            pixels(NeuroTextField("Name", text: .constant("x"), isError: true)))
+            fieldPixels(NeuroTextField("Name", text: .constant("x"), isError: true)))
         XCTAssertNotEqual(valid, invalid)
     }
 
@@ -92,9 +91,9 @@ final class NeuroTextFieldTests: XCTestCase {
     }
 
     func testIconMakesTheContentShift() throws {
-        let plain = try XCTUnwrap(pixels(NeuroTextField("Name", text: .constant("x"))))
+        let plain = try XCTUnwrap(fieldPixels(NeuroTextField("Name", text: .constant("x"))))
         let withIcon = try XCTUnwrap(
-            pixels(NeuroTextField("Name", text: .constant("x"), systemImage: "person")))
+            fieldPixels(NeuroTextField("Name", text: .constant("x"), systemImage: "person")))
         XCTAssertNotEqual(plain, withIcon)
     }
 
@@ -108,11 +107,11 @@ final class NeuroTextFieldTests: XCTestCase {
 
     func testEnvironmentThemeReachesField() throws {
         let themed = NeumorphicTheme.dark
-        let plain = try XCTUnwrap(pixels(NeuroTextField("Name", text: .constant(""))))
+        let plain = try XCTUnwrap(fieldPixels(NeuroTextField("Name", text: .constant(""))))
         let viaEnvironment = try XCTUnwrap(
-            pixels(NeuroTextField("Name", text: .constant("")).neumorphicTheme(themed)))
+            fieldPixels(NeuroTextField("Name", text: .constant("")).neumorphicTheme(themed)))
         let explicit = try XCTUnwrap(
-            pixels(NeuroTextField("Name", text: .constant(""), theme: themed)))
+            fieldPixels(NeuroTextField("Name", text: .constant(""), theme: themed)))
         XCTAssertNotEqual(plain, viaEnvironment)
         XCTAssertEqual(viaEnvironment, explicit)
     }
