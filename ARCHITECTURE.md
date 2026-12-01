@@ -72,5 +72,10 @@ Decisión: los tres reciben `accessibilityLabel: LocalizedStringKey? = nil` ante
 Consecuencia: `NeuroProgress` deja de anunciar "Progress"; quien lo quiera pasa su propia etiqueta. Mencionarlo en las notas de versión.
 Descartado: etiqueta por defecto localizada (exige catálogo de cadenas) y parámetro obligatorio (rompe la API).
 
+### ADR-009 — `thickness` para el grosor de barras y pistas (aceptada, T-028)
+Contexto: `NeuroProgress` llamaba `thickness` al grosor de su barra o anillo y `NeuroSlider` llamaba `trackHeight` al de su pista: el mismo concepto con dos nombres. `NeuroToggle` y `MyNeuroButton` usan `width`/`height`.
+Decisión: el grosor de una barra, pista o anillo se llama `thickness` (`NeuroProgress.thickness`, `NeuroSlider.thickness`); el diámetro del pomo sigue siendo `knobSize`; los botones, que son un rectángulo y no una barra, conservan `width` y `height`.
+Compatibilidad: `NeuroSlider` no estaba en `v1.0.0`, así que se renombra sin alias deprecado (mismo criterio que ADR-007). `NeuroToggle` y `MyNeuroButton` no cambian.
+
 ## Versionado
-SemVer. Añadir API = minor. Subir mínimo de plataforma o quitar `MyNeuroButton` = major.
+SemVer. Añadir API = minor; cambiar o quitar API que aún no estaba en un tag publicado no cuenta como breaking (ADR-007, ADR-009). Subir mínimo de plataforma o quitar `MyNeuroButton` = major.

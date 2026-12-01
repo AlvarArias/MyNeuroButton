@@ -14,7 +14,7 @@ final class NeuroSliderTests: XCTestCase {
         XCTAssertEqual(slider.range, 0...1)
         XCTAssertNil(slider.step)
         XCTAssertEqual(slider.tint, .blue)
-        XCTAssertEqual(slider.trackHeight, 16)
+        XCTAssertEqual(slider.thickness, 16)
         XCTAssertEqual(slider.knobSize, 32)
         XCTAssertNil(slider.accessibilityLabel)
         XCTAssertEqual(slider.theme, .default)
@@ -24,18 +24,18 @@ final class NeuroSliderTests: XCTestCase {
     func testStoresCustomValues() {
         let theme = NeumorphicTheme(cornerRadius: 3)
         let slider = NeuroSlider(
-            value: .constant(5), in: 0...10, step: 2, tint: .green, trackHeight: 10, knobSize: 24, theme: theme)
+            value: .constant(5), in: 0...10, step: 2, tint: .green, thickness: 10, knobSize: 24, theme: theme)
         XCTAssertEqual(slider.range, 0...10)
         XCTAssertEqual(slider.step, 2)
         XCTAssertEqual(slider.tint, .green)
-        XCTAssertEqual(slider.trackHeight, 10)
+        XCTAssertEqual(slider.thickness, 10)
         XCTAssertEqual(slider.knobSize, 24)
         XCTAssertEqual(slider.theme, theme)
     }
 
     func testNegativeSizesAreClampedToZero() {
-        let slider = NeuroSlider(value: .constant(0), trackHeight: -3, knobSize: -9)
-        XCTAssertEqual(slider.trackHeight, 0)
+        let slider = NeuroSlider(value: .constant(0), thickness: -3, knobSize: -9)
+        XCTAssertEqual(slider.thickness, 0)
         XCTAssertEqual(slider.knobSize, 0)
     }
 
@@ -141,9 +141,9 @@ final class NeuroSliderTests: XCTestCase {
 
     func testRenderedHeightIsTheTallerOfKnobAndTrack() throws {
         let tallKnob = try XCTUnwrap(
-            ImageRenderer(content: NeuroSlider(value: .constant(0.5), trackHeight: 10, knobSize: 44).frame(width: 240)).cgImage)
+            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 10, knobSize: 44).frame(width: 240)).cgImage)
         let tallTrack = try XCTUnwrap(
-            ImageRenderer(content: NeuroSlider(value: .constant(0.5), trackHeight: 60, knobSize: 20).frame(width: 240)).cgImage)
+            ImageRenderer(content: NeuroSlider(value: .constant(0.5), thickness: 60, knobSize: 20).frame(width: 240)).cgImage)
         XCTAssertEqual(tallKnob.height, 44)
         XCTAssertEqual(tallTrack.height, 60)
     }
