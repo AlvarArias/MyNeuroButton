@@ -92,6 +92,8 @@ import NeumorphicCore
 import NeumorphicUI
 
 struct SettingsView: View {
+    // The theme comes from the environment, so the background follows light and dark mode.
+    @Environment(\.neumorphicTheme) private var theme
     @State private var notifications = false
     @State private var volume = 0.5
     @State private var period = 0
@@ -109,8 +111,17 @@ struct SettingsView: View {
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.neumorphicBackground)
-        .neumorphicTheme()   // light and dark, picked by the color scheme
+        .background(theme.background)
+    }
+}
+
+@main
+struct DemoApp: App {
+    var body: some Scene {
+        WindowGroup {
+            SettingsView()
+                .neumorphicTheme()   // opt in once at the root: light and dark, picked by the color scheme
+        }
     }
 }
 ```
@@ -189,7 +200,7 @@ Raised components cast a shadow that extends past their frame by about the theme
 
 ## MyNeuroButton (legacy)
 
-The original single-component library is still available and unchanged, so existing code keeps working.
+The original single-component library is still available. Its API is source compatible with `v1.0.0`, so existing code keeps working.
 
 ```swift
 import MyNeuroButton
