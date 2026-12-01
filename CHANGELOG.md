@@ -2,7 +2,7 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). The project follows [SemVer](https://semver.org/).
 
-## [1.1.0] — Unreleased
+## [1.1.0] — 2026-12-01
 
 Adds a component library on top of `v1.0.0` (which shipped `MyNeuroButton`, `NeuroToggle`, `NeumorphicTheme` and `NeumorphicSurface`). Nothing published in `v1.0.0` is removed or renamed, so this is a minor release.
 
