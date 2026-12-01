@@ -78,4 +78,4 @@ Decisión: el grosor de una barra, pista o anillo se llama `thickness` (`NeuroPr
 Compatibilidad: `NeuroSlider` no estaba en `v1.0.0`, así que se renombra sin alias deprecado (mismo criterio que ADR-007). `NeuroToggle` y `MyNeuroButton` no cambian.
 
 ## Versionado
-SemVer. Añadir API = minor. Subir mínimo de plataforma o quitar `MyNeuroButton` = major.
+SemVer. Añadir API = minor; cambiar o quitar API que aún no estaba en un tag publicado no cuenta como breaking (ADR-007, ADR-009). Subir mínimo de plataforma o quitar `MyNeuroButton` = major.

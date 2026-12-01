@@ -36,7 +36,7 @@ public struct NeuroSlider: View {
     /// Color of the filled part of the track
     public let tint: Color
 
-    /// Height of the sunken track, in points
+    /// Thickness of the sunken track (its height, since the slider is horizontal), in points
     public let thickness: CGFloat
 
     /// Diameter of the knob, in points
@@ -56,7 +56,7 @@ public struct NeuroSlider: View {
     ///   - range: Allowed values. Defaults to 0...1.
     ///   - step: Spacing between selectable values; `nil` or a non-positive number means continuous.
     ///   - tint: Color of the filled part of the track.
-    ///   - thickness: Height of the sunken track, in points.
+    ///   - thickness: Thickness of the sunken track (its height), in points.
     ///   - knobSize: Diameter of the knob, in points.
     ///   - accessibilityLabel: Optional VoiceOver label.
     ///   - theme: Explicit theme; `nil` uses the environment theme.
