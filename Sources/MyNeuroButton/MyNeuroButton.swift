@@ -2,6 +2,9 @@ import SwiftUI
 import NeumorphicCore
 
 /// Neumorphic-styled SwiftUI button with SF Symbol support and press animation.
+///
+/// The shadow extends past the button bounds (about `normalShadowRadius` points). Leave that much
+/// space around it inside `ScrollView`, `List` and `.clipped()`, or the edge will cut it.
 @MainActor
 public struct MyNeuroButton: View {
 

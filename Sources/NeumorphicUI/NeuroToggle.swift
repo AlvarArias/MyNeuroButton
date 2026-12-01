@@ -2,6 +2,9 @@ import SwiftUI
 import NeumorphicCore
 
 /// Neumorphic-styled toggle button. Stays visually "depressed" while `isOn` is true.
+///
+/// The shadow extends past the button bounds (about `normalShadowRadius` points). Leave that much
+/// space around it inside `ScrollView`, `List` and `.clipped()`, or the edge will cut it.
 @MainActor
 public struct NeuroToggle: View {
 
