@@ -1,0 +1,36 @@
+name: Jira sync
+
+# Logs each completed issue as a comment on this project's epic in Jira,
+# through a Jira Automation incoming webhook (rule "Log closed GitHub issues").
+on:
+  issues:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Notify Jira
+    # Only completed issues opened by the repository owner: on a public repo
+    # anyone can open and close their own issue, and its title would reach Jira.
+    if: >-
+      github.event.issue.state_reason == 'completed' &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send closed issue to Jira Automation
+        # Issue data goes through env vars, never interpolated into the script.
+        env:
+          JIRA_WEBHOOK_URL: ${{ secrets.JIRA_WEBHOOK_URL }}
+          JIRA_WEBHOOK_SECRET: ${{ secrets.JIRA_WEBHOOK_SECRET }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          set -euo pipefail
+          jq -n --argjson number "$ISSUE_NUMBER" --arg title "$ISSUE_TITLE" --arg url "$ISSUE_URL" \
+            '{number: $number, title: $title, url: $url}' |
+          curl --proto '=https' --fail --silent --show-error --max-time 30 \
+            -H "Content-Type: application/json" \
+            -H "X-Automation-Webhook-Token: $JIRA_WEBHOOK_SECRET" \
+            --data @- "$JIRA_WEBHOOK_URL"
