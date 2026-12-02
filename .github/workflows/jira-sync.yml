@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           jq -n --argjson number "$ISSUE_NUMBER" --arg title "$ISSUE_TITLE" --arg url "$ISSUE_URL" \
             '{number: $number, title: $title, url: $url}' |
-          curl --fail --silent --show-error --max-time 30 \
+          curl --proto '=https' --fail --silent --show-error --max-time 30 \
             -H "Content-Type: application/json" \
             -H "X-Automation-Webhook-Token: $JIRA_WEBHOOK_SECRET" \
             --data @- "$JIRA_WEBHOOK_URL"
